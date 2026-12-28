@@ -1,0 +1,20 @@
+{
+  "name": "durak",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run dev\" \"npm run backend\"",
+    "dev": "npm run dev --workspace=frontend",
+    "test": "npm test --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "build:all": "npm run build --workspace=frontend && ./mvnw clean install",
+    "backend": "./mvnw spring-boot:run -pl applications/service",
+    "backend:build": "./mvnw clean install"
+  },
+  "dependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,5 +1,9 @@
 target/
 data/
+node_modules/
+dist/
+dist-ssr/
+*.local
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
