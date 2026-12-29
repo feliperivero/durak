@@ -1,0 +1,57 @@
+.card {
+    width: var(--card-width);
+    height: auto;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
+}
+
+.bout {
+  margin: 1rem 0;
+}
+.bout-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+.bout-card-pair {
+    position: relative;
+    width: var(--card-width);
+
+    & img {
+        position: absolute;
+    }
+    & .attack-card {
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+    & .defense-card {
+        top: 30px;
+        left: 10px;
+        z-index: 2;
+    }
+}
+
+.current-player-section {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.current-player-cards {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+
+  & img {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+
+    &:hover {
+        transform: translateY(-10px);
+    }
+  }
+}

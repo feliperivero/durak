@@ -1,32 +1,6 @@
-import { useState } from "react";
-
-type Card = {
-  suit: "HEARTS" | "DIAMONDS" | "CLUBS" | "SPADES";
-  rank: "SIX" | "SEVEN" | "EIGHT" | "NINE" | "TEN"
-    | "JACK" | "QUEEN" | "KING" | "ACE";
-};
-
-type PlayerHand = {
-  playerId: string;
-  cards: Card[];
-};
-
-type AttackStack = {
-  attackCard: Card;
-  defenseCard?: Card;
-}
-
-type GameState = {
-  gameId: string;
-  status: "IN_PROGRESS" | "FINISHED";
-  trumpSuit: Card["suit"];
-  currentAttackerId: string;
-  currentDefenderId: string;
-  playerHands: PlayerHand[];
-  table: AttackStack[];
-  deck: Card[];
-  supplyPasses: string[];
-};
+import { useEffect, useState } from "react";
+import Game, { type GameState } from "./pages/Game";
+import "./App.css"
 
 export default function GameView() {
   const [gameId, setGameId] = useState("");
@@ -34,6 +8,37 @@ export default function GameView() {
   const [players, setPlayers] = useState<string[]>([]);
   const [game, setGame] = useState<GameState | null>(null);
   const [error, setError] = useState("");
+  const loadedGameId = game?.gameId;
+
+  useEffect(() => {
+    if (!loadedGameId) return;
+
+    const refreshGame = async () => {
+      try {
+        const response = await fetch(
+          `/api/games/${encodeURIComponent(loadedGameId)}`,
+        );
+
+        if (!response.ok) {
+          throw new Error(`Backend returned ${response.status}`);
+        }
+
+        setGame(await response.json());
+      } catch (exception) {
+        setError(
+          exception instanceof Error
+            ? exception.message
+            : "Could not refresh the game",
+        );
+      }
+    };
+
+    const intervalId = window.setInterval(() => {
+      void refreshGame();
+    }, 2000);
+
+    return () => window.clearInterval(intervalId);
+  }, [loadedGameId]);
 
   function addPlayer() {
     const name = playerName.trim();
@@ -176,34 +181,5 @@ export default function GameView() {
     </main>
   );
 
-  return (
-    <main>
-      <h1>Game {game.gameId}</h1>
-      <p>Status: {game.status}</p>
-      <p>Trump: {game.trumpSuit}</p>
-      <p>Attacker: {game.currentAttackerId}</p>
-      <p>Defender: {game.currentDefenderId}</p>
-      <h3>Deck: </h3>
-      <ul>
-        {game.deck.map((deck, index) => (
-          <li key={index}>
-            {deck.rank} of {deck.suit}
-          </li>
-        ))}
-      </ul>
-
-      {game.playerHands.map((player) => (
-        <section key={player.playerId}>
-          <h2>{player.playerId}</h2>
-          <ul>
-            {player.cards.map((card, index) => (
-              <li key={index}>
-                {card.rank} of {card.suit}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </main>
-  );
+  return <Game game={game} />;
 }

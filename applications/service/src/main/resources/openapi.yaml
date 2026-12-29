@@ -342,6 +342,12 @@ components:
       enum:
         - IN_PROGRESS
         - FINISHED
+    GamePhase:
+      type: string
+      description: The phase determining whose turn is active
+      enum:
+        - ATTACKING
+        - DEFENDING
     GameState:
       type: object
       required:
@@ -360,6 +366,8 @@ components:
           description: The unique identifier of the game
         status:
           $ref: '#/components/schemas/GameStatus'
+        phase:
+          $ref: '#/components/schemas/GamePhase'
         deck:
           type: array
           description: Cards remaining in the draw pile

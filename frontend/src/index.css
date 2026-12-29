@@ -1,1 +1,12 @@
-/* ==== TODO ==== */
+:root {
+    --card-width: clamp(72px, 8vw, 112px);
+}
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    background: #004a10;
+    background: linear-gradient(0deg, rgba(0, 74, 16, 1) 0%, rgba(0, 184, 40, 1) 100%);
+}

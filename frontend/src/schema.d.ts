@@ -146,10 +146,16 @@ export interface components {
          * @enum {string}
          */
         GameStatus: "IN_PROGRESS" | "FINISHED";
+        /**
+         * @description The phase determining whose turn is active
+         * @enum {string}
+         */
+        GamePhase: "ATTACKING" | "DEFENDING";
         GameState: {
             /** @description The unique identifier of the game */
             gameId: string;
             status: components["schemas"]["GameStatus"];
+            phase?: components["schemas"]["GamePhase"];
             /** @description Cards remaining in the draw pile */
             deck: components["schemas"]["Card"][];
             trumpSuit: components["schemas"]["Suit"];
