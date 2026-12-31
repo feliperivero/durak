@@ -31,6 +31,8 @@ export type GameState = {
 
 type GameProps = {
   game: GameState;
+  onCardClick: (card: Card) => void;
+  onPass: () => void;
 };
 
 const rankFileNames: Record<Card["rank"], string> = {
@@ -63,7 +65,7 @@ function getCardImage(card: Card) {
   return cardImages[`../assets/cards/${suit}_${rank}.png`];
 }
 
-export default function Game({ game }: GameProps) {
+export default function Game({ game, onCardClick, onPass }: GameProps) {
   const hasUncoveredAttack = game.table.some(
     (stack) => stack.defenseCard == null,
   );
@@ -86,10 +88,12 @@ export default function Game({ game }: GameProps) {
   return (
     <main>
         <h1>Game {game.gameId}</h1>
-        <p>Status: {game.status}</p>
-        <p>Trump: {game.trumpSuit}</p>
-        <p>Attacker: {game.currentAttackerId}</p>
-        <p>Defender: {game.currentDefenderId}</p>
+        <ul className="list">
+          <li>Status: {game.status}</li>
+          <li>Trump: {game.trumpSuit}</li>
+          <li>Attacker: {game.currentAttackerId}</li>
+          <li>Defender: {game.currentDefenderId}</li>
+        </ul>
 
           {game.table.length > 0 && (
             <section className="bout">
@@ -121,14 +125,27 @@ export default function Game({ game }: GameProps) {
             <ul className="current-player-cards">
             {currentPlayer.cards.map((card, index) => (
                 <li key={index}>
-                <img
-                    className="card"
-                    src={getCardImage(card)}
-                    alt={`${card.rank} of ${card.suit}`}
-                />
+                <button
+                    type="button"
+                    className="card-button"
+                    onClick={() => onCardClick(card)}
+                    aria-label={`Play ${card.rank} of ${card.suit}`}
+                >
+                    <img
+                        className="card"
+                        src={getCardImage(card)}
+                        alt={`${card.rank} of ${card.suit}`}
+                    />
+                </button>
                 </li>
             ))}
             </ul>
+            <button
+              className="btn"
+              onClick={() => onPass()}
+            >
+              Pass
+            </button>
         </section>
         ) : (
             <p>Current player's hand is not available.</p>

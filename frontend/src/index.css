@@ -1,4 +1,12 @@
 :root {
+    --bg-gradient: linear-gradient(0deg, rgba(0, 74, 16, 1) 0%, rgba(0, 184, 40, 1) 100%);
+    --bg-card: #daf1de;
+    --bg-button: linear-gradient(0deg, #c74c00 0%, #ff6200 100%);
+    --bg-input: linear-gradient(0deg, #d2d2d2 0%, #ffffff 100%);
+
+    --text-button: #ffeee3;
+    --text-active: white;
+
     --card-width: clamp(72px, 8vw, 112px);
 }
 body {
@@ -8,5 +16,65 @@ body {
     text-align: center;
     height: 100vh;
     background: #004a10;
-    background: linear-gradient(0deg, rgba(0, 74, 16, 1) 0%, rgba(0, 184, 40, 1) 100%);
+    background: var(--bg-gradient);
+}
+input {
+    background: var(--bg-input);
+    border-radius: 100px;
+    display: inline-block;
+    padding: 7px 20px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 250ms;
+    border: 0;
+    font-size: 16px;
+    user-select: none;
+    touch-action: manipulation;
+
+    &::placeholder {
+        color: rgb(107, 107, 107);
+    }
+}
+
+.btn {
+    background: var(--bg-button);
+    border-radius: 100px;
+    color: var(--text-button);
+    cursor: pointer;
+    display: inline-block;
+    padding: 7px 20px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 250ms;
+    border: 0;
+    font-size: 16px;
+    user-select: none;
+    touch-action: manipulation;
+
+    &:hover {
+        box-shadow: var(--bg-button) 0 -25px 18px -14px inset, var(--bg-button) 0 1px 10px;
+        transform: scale(1.05) rotate(-1deg);
+        color: var(--text-active);
+    }
+    &:disabled {
+        opacity: 0.5;
+
+        &:hover {
+            transform: scale(1) rotate(0);
+            color: var(--text-button);
+        }
+    }
+}
+.list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ddffe9;
+  list-style: none;
+  text-align: center;
+  border-radius: 10px;
+
+  & li {
+    margin: 5px 0;
+  }
 }
